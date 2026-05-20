@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galleria del Vento Pininfarina — Riccardo Farina, 3ª ACA</title>
+<style>
+  /* ============================================================
+     RESET & VARIABILI
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep:       #0a0e14;
+    --bg-panel:      #11161e;
+    --bg-card:       #161c26;
+    --bg-elevated:   #1e2632;
+    --line:          #2a3441;
+    --line-strong:   #3a4757;
+
+    --text-primary:  #e8eef5;
+    --text-secondary:#a4b0bf;
+    --text-muted:    #6b7686;
+
+    --accent-cyan:   #4dd0e1;
+    --accent-amber:  #ffb74d;
+    --accent-red:    #ef5350;
+    --accent-blue:   #5c9eff;
+
+    --font-display:  'Bebas Neue', 'Oswald', 'Impact', sans-serif;
+    --font-sans:     'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+    --font-mono:     'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
+    --font-serif:    'Playfair Display', Georgia, serif;
+
+    --shadow-soft:   0 4px 24px rgba(0,0,0,0.35);
+    --shadow-strong: 0 12px 48px rgba(0,0,0,0.55);
+    --shadow-glow:   0 0 24px rgba(77,208,225,0.15);
+  }
+
+  /* Importazione font Google (con fallback) */
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at top, rgba(77,208,225,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(255,183,77,0.04) 0%, transparent 50%);
+  }
+
+  /* ============================================================
+     GRID DI SFONDO TECNICO
+     ============================================================ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(42,52,65,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,52,65,0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ============================================================
+     HEADER / HERO
+     ============================================================ */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 80px 24px 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title .accent { color: var(--accent-cyan); font-style: italic; font-family: var(--font-serif); }
+
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  /* Card autore (attribuzione) */
+  .author-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 28px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(77,208,225,0.08), rgba(255,183,77,0.06));
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    box-shadow: 0 0 24px rgba(77,208,225,0.08);
+  }
+  .author-card::before,
+  .author-card::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 1px;
+    background: var(--accent-cyan);
+    top: 50%;
+  }
+  .author-card::before { right: 100%; margin-right: 14px; }
+  .author-card::after  { left: 100%;  margin-left: 14px; }
+
+  .author-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .author-name {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent-amber);
+    line-height: 1.1;
+  }
+  .author-class {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+  .author-class sup { font-size: 0.6em; }
+
+  @media (max-width: 480px) {
+    .author-card::before, .author-card::after { display: none; }
+    .author-card { padding: 12px 20px; }
+  }
+
+  /* Specifiche tecniche a banda */
+  .specs-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .spec-item {
+    padding: 8px 28px;
+    border-right: 1px solid var(--line);
+    text-align: left;
+  }
+  .spec-item:last-child { border-right: none; }
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .spec-value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--accent-amber);
+    margin-top: 2px;
+  }
+
+  /* ============================================================
+     SCHEMA DELLA GALLERIA (SVG INLINE GRANDE)
+     ============================================================ */
+  .schema-section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .schema-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .schema-svg-wrap {
+    background: linear-gradient(180deg, var(--bg-panel), var(--bg-card));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 16px;
+    box-shadow: var(--shadow-soft);
+    overflow-x: auto;
+  }
+  .schema-svg { width: 100%; height: auto; min-width: 700px; display: block; }
+
+  /* ============================================================
+     SEZIONE CARD
+     ============================================================ */
+  .cards-section {
+    position: relative;
+    z-index: 1;
+    padding: 40px 24px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 20px;
+  }
+  .section-header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-header-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 0.3s,
+                box-shadow 0.4s;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-strong), var(--shadow-glow);
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    color: var(--accent-cyan);
+    transition: transform 0.5s ease;
+  }
+  .card:hover .card-icon { transform: scale(1.08) rotate(-3deg); }
+
+  .card-number {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.03em;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .card-sub {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .card-cta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-cta::after {
+    content: '→';
+    transition: transform 0.3s ease;
+  }
+  .card:hover .card-cta::after { transform: translateX(4px); }
+
+  /* Variazioni cromatiche per le card */
+  .card[data-theme="amber"] .card-icon,
+  .card[data-theme="amber"] .card-cta { color: var(--accent-amber); }
+  .card[data-theme="amber"]::before { background: linear-gradient(90deg, var(--accent-amber), transparent); }
+
+  .card[data-theme="blue"] .card-icon,
+  .card[data-theme="blue"] .card-cta { color: var(--accent-blue); }
+  .card[data-theme="blue"]::before { background: linear-gradient(90deg, var(--accent-blue), transparent); }
+
+  /* ============================================================
+     MODALE
+     ============================================================ */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 12, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(40px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: var(--shadow-strong);
+    position: relative;
+  }
+  .modal-backdrop.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel);
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .modal-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+  }
+  .modal-close:hover {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: white;
+    transform: rotate(90deg);
+  }
+
+  .modal-body {
+    padding: 28px 32px 36px;
+  }
+
+  .modal-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: var(--accent-cyan);
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-body h3:first-child { margin-top: 0; }
+
+  .modal-body h4 {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-amber);
+    margin: 18px 0 8px;
+  }
+
+  .modal-body p {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+
+  .modal-body ul, .modal-body ol {
+    margin: 12px 0 16px 24px;
+    color: var(--text-secondary);
+  }
+  .modal-body li { margin-bottom: 6px; line-height: 1.65; }
+
+  .formula {
+    background: var(--bg-elevated);
+    border-left: 3px solid var(--accent-amber);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    border-radius: 0 8px 8px 0;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+  .formula .var { color: var(--accent-cyan); }
+  .formula .lbl { color: var(--text-muted); font-size: 0.8rem; }
+
+  .example-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.06), rgba(77,208,225,0.04));
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 20px 0;
+  }
+  .example-box .ex-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-amber);
+    background: rgba(255,183,77,0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .example-box .ex-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+
+  .proof-box {
+    background: rgba(92,158,255,0.05);
+    border: 1px dashed rgba(92,158,255,0.3);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .proof-box .proof-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  /* SVG inline negli approfondimenti */
+  .modal-svg-wrap {
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 18px 0;
+    overflow-x: auto;
+  }
+  .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* Tabella dati */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .data-table th, .data-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: var(--bg-elevated);
+  }
+  .data-table td { color: var(--text-secondary); }
+  .data-table td:first-child { color: var(--text-primary); font-weight: 500; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  footer .footer-mark { color: var(--accent-cyan); }
+
+  .footer-author {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-author-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .footer-author-name {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--accent-amber);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .footer-author-class {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+  }
+  .footer-author-class sup { font-size: 0.65em; }
+
+  /* ============================================================
+     ANIMAZIONI
+     ============================================================ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes flowDash {
+    to { stroke-dashoffset: -40; }
+  }
+  .flow-line { stroke-dasharray: 8 6; animation: flowDash 1.5s linear infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 4s linear infinite; transform-origin: center; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 40px; }
+    .specs-strip { padding: 12px 0; }
+    .spec-item { padding: 8px 14px; }
+    .spec-value { font-size: 1.2rem; }
+    .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+    .modal-title { font-size: 1.5rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .section-header { margin-bottom: 28px; }
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     HERO
+     ================================================================ -->
+<header class="hero">
+  <div class="hero-eyebrow">Pininfarina · Grugliasco · est. 1972</div>
+  <h1 class="hero-title">La Galleria del Vento<br><span class="accent">Pininfarina</span></h1>
+  <p class="hero-sub">
+    Un'infografica interattiva sul circuito chiuso in cui scienza, ingegneria
+    fluidodinamica e similitudine aerodinamica convergono per modellare la forma
+    di ciò che si muove nell'aria.
+  </p>
+
+  <div class="author-card">
+    <div class="author-label">Lavoro a cura di</div>
+    <div class="author-name">Riccardo Farina</div>
+    <div class="author-class">classe 3<sup>a</sup> ACA · Costruzioni Aeronautiche</div>
+  </div>
+
+  <div class="specs-strip">
+    <div class="spec-item">
+      <div class="spec-label">Vel. flusso</div>
+      <div class="spec-value">250 km/h</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Potenza ventola</div>
+      <div class="spec-value">1100 kW</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Diametro elica</div>
+      <div class="spec-value">5 m</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Bilancia</div>
+      <div class="spec-value">±50 g</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Turbolenza</div>
+      <div class="spec-value">&lt; 7%</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================
+     SCHEMA SVG GENERALE DELLA GALLERIA
+     ================================================================ -->
+<section class="schema-section">
+  <div class="schema-title">— Sezione longitudinale schematica —</div>
+  <div class="schema-svg-wrap">
+    <svg class="schema-svg" viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Definizioni -->
+      <defs>
+        <linearGradient id="tubeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e2632"/>
+          <stop offset="100%" stop-color="#0f141b"/>
+        </linearGradient>
+        <linearGradient id="airGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#4dd0e1" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#4dd0e1" stop-opacity="0.05"/>
+        </linearGradient>
+        <pattern id="honeycomb" x="0" y="0" width="14" height="12" patternUnits="userSpaceOnUse">
+          <polygon points="7,1 13,4 13,8 7,11 1,8 1,4" fill="none" stroke="#4dd0e1" stroke-width="0.8" opacity="0.8"/>
+        </pattern>
+      </defs>
+
+      <!-- Profilo del condotto: camera calma → convergente → camera prova → divergente -->
+      <!-- Camera di calma (grande) -->
+      <path d="M 30 80 L 230 80 L 230 300 L 30 300 Z" fill="url(#tubeGrad)" stroke="#3a4757" stroke-width="1.5"/>
+      <!-- Nido d'ape: pattern esagonale -->
+      <rect x="50" y="100" width="40" height="180" fill="url(#honeycomb)" stroke="#4dd0e1" stroke-width="1"/>
+
+      <!-- Condotto convergente -->
+      <path d="M 230 80 L 430 150 L 430 230 L 230 300 Z" fill="url(#tubeGrad)" stroke="#3a4757" stroke-width="1.5"/>
+
+      <!-- Camera di prova -->
+      <path d="M 430 150 L 770 150 L 770 230 L 430 230 Z" fill="url(#tubeGrad)" stroke="#3a4757" stroke-width="1.5"/>
+      <!-- Tappeto mobile -->
+      <rect x="450" y="222" width="300" height="6" fill="#ffb74d" opacity="0.8"/>
+      <line x1="450" y1="230" x2="750" y2="230" stroke="#ffb74d" stroke-width="1" stroke-dasharray="4 3" class="flow-line"/>
+
+      <!-- Auto stilizzata nella camera di prova -->
+      <g transform="translate(560, 175)">
+        <!-- Corpo -->
+        <path d="M 0 30 L 15 15 L 50 10 L 90 12 L 120 25 L 125 38 L 5 38 Z" fill="#5c9eff" stroke="#4dd0e1" stroke-width="1"/>
+        <path d="M 25 16 L 50 14 L 75 14 L 90 18 L 90 26 L 25 26 Z" fill="#0a0e14" opacity="0.6"/>
+        <!-- Ruote -->
+        <circle cx="25" cy="38" r="7" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5"/>
+        <circle cx="100" cy="38" r="7" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5"/>
+        <!-- Striscia -->
+        <path d="M 60 12 L 60 30" stroke="#ffb74d" stroke-width="3"/>
+      </g>
+
+      <!-- Divergente -->
+      <path d="M 770 150 L 970 80 L 970 300 L 770 230 Z" fill="url(#tubeGrad)" stroke="#3a4757" stroke-width="1.5"/>
+
+      <!-- Sezione finale con ventola -->
+      <path d="M 970 80 L 1170 80 L 1170 300 L 970 300 Z" fill="url(#tubeGrad)" stroke="#3a4757" stroke-width="1.5"/>
+      <!-- Ventola stilizzata -->
+      <g transform="translate(1070, 190)">
+        <circle r="55" fill="none" stroke="#4dd0e1" stroke-width="2"/>
+        <g class="spin">
+          <ellipse cx="0" cy="-35" rx="8" ry="25" fill="#4dd0e1" opacity="0.7"/>
+          <ellipse cx="30" cy="17" rx="8" ry="25" fill="#4dd0e1" opacity="0.7" transform="rotate(120)"/>
+          <ellipse cx="-30" cy="17" rx="8" ry="25" fill="#4dd0e1" opacity="0.7" transform="rotate(-120)"/>
+        </g>
+        <circle r="8" fill="#161c26" stroke="#4dd0e1" stroke-width="1.5"/>
+      </g>
+
+      <!-- Linee di flusso animate -->
+      <g stroke="#4dd0e1" stroke-width="1.5" fill="none" opacity="0.7">
+        <path d="M 100 130 Q 250 130, 400 165" class="flow-line"/>
+        <path d="M 100 170 Q 250 170, 400 180" class="flow-line"/>
+        <path d="M 100 210 Q 250 210, 400 200" class="flow-line"/>
+        <path d="M 100 250 Q 250 250, 400 215" class="flow-line"/>
+        <path d="M 800 165 Q 900 165, 1020 130" class="flow-line"/>
+        <path d="M 800 180 Q 900 180, 1020 170" class="flow-line"/>
+        <path d="M 800 200 Q 900 200, 1020 210" class="flow-line"/>
+        <path d="M 800 215 Q 900 215, 1020 250" class="flow-line"/>
+      </g>
+
+      <!-- Etichette numerate -->
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#a4b0bf">
+        <!-- 01 Camera di calma -->
+        <circle cx="130" cy="50" r="13" fill="#161c26" stroke="#4dd0e1" stroke-width="1.5"/>
+        <text x="130" y="54" text-anchor="middle" fill="#4dd0e1" font-weight="600">01</text>
+        <text x="130" y="335" text-anchor="middle">CAMERA CALMA</text>
+        <text x="130" y="350" text-anchor="middle" fill="#6b7686">+ NIDO D'APE</text>
+
+        <!-- 02 Convergente -->
+        <circle cx="330" cy="50" r="13" fill="#161c26" stroke="#4dd0e1" stroke-width="1.5"/>
+        <text x="330" y="54" text-anchor="middle" fill="#4dd0e1" font-weight="600">02</text>
+        <text x="330" y="335" text-anchor="middle">CONVERGENTE</text>
+
+        <!-- 03 Camera di prova -->
+        <circle cx="600" cy="50" r="13" fill="#161c26" stroke="#ffb74d" stroke-width="1.5"/>
+        <text x="600" y="54" text-anchor="middle" fill="#ffb74d" font-weight="600">03</text>
+        <text x="600" y="335" text-anchor="middle">CAMERA DI PROVA</text>
+        <text x="600" y="350" text-anchor="middle" fill="#6b7686">+ TAPPETO MOBILE</text>
+
+        <!-- 04 Divergente -->
+        <circle cx="870" cy="50" r="13" fill="#161c26" stroke="#4dd0e1" stroke-width="1.5"/>
+        <text x="870" y="54" text-anchor="middle" fill="#4dd0e1" font-weight="600">04</text>
+        <text x="870" y="335" text-anchor="middle">DIVERGENTE</text>
+
+        <!-- 05 Ventola -->
+        <circle cx="1070" cy="50" r="13" fill="#161c26" stroke="#4dd0e1" stroke-width="1.5"/>
+        <text x="1070" y="54" text-anchor="middle" fill="#4dd0e1" font-weight="600">05</text>
+        <text x="1070" y="335" text-anchor="middle">VENTOLA 1100 kW</text>
+      </g>
+
+      <!-- Indicatore direzione flusso -->
+      <g transform="translate(40, 360)">
+        <line x1="0" y1="0" x2="50" y2="0" stroke="#4dd0e1" stroke-width="2"/>
+        <polygon points="50,0 44,-4 44,4" fill="#4dd0e1"/>
+        <text x="60" y="4" font-family="JetBrains Mono, monospace" font-size="10" fill="#a4b0bf">DIREZIONE DEL FLUSSO</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================================================================
+     CARD: COMPONENTI
+     ================================================================ -->
+<section class="cards-section">
+  <div class="section-header">
+    <div class="section-header-eyebrow">— Parte I · Architettura fluidodinamica</div>
+    <h2 class="section-header-title">I componenti chiave</h2>
+  </div>
+
+  <div class="card-grid">
+
+    <!-- CARD 01: Camera di Calma e Nido d'Ape -->
+    <div class="card" data-modal="modal-honeycomb">
+      <div class="card-number">01</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <polygon points="32,8 50,18 50,38 32,48 14,38 14,18" stroke="currentColor" stroke-width="2" fill="none"/>
+        <polygon points="32,18 44,24 44,36 32,42 20,36 20,24" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <polygon points="32,26 38,30 38,36 32,40 26,36 26,30" stroke="currentColor" stroke-width="1" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <h3 class="card-title">Camera di Calma & Nido d'Ape</h3>
+      <p class="card-sub">Una matrice di celle esagonali spezza i macro-vortici e impone parallelismo al flusso prima del test.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 02: Convergente -->
+    <div class="card" data-theme="amber" data-modal="modal-convergent">
+      <div class="card-number">02</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <path d="M 6 18 L 26 26 L 58 30 L 58 34 L 26 38 L 6 46 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="14" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <polygon points="50,32 46,29 46,35" fill="currentColor"/>
+      </svg>
+      <h3 class="card-title">Condotto Convergente</h3>
+      <p class="card-sub">Restringimento progressivo che applica l'equazione di continuità: l'aria accelera e il profilo di velocità si appiattisce.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 03: Camera di prova -->
+    <div class="card" data-theme="amber" data-modal="modal-testchamber">
+      <div class="card-number">03</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="20" width="52" height="26" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M 16 36 L 22 30 L 36 28 L 46 34 L 46 38 L 16 38 Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/>
+        <line x1="6" y1="44" x2="58" y2="44" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/>
+        <circle cx="22" cy="38" r="2.5" fill="currentColor"/>
+        <circle cx="40" cy="38" r="2.5" fill="currentColor"/>
+      </svg>
+      <h3 class="card-title">Camera di Prova & Tappeto Mobile</h3>
+      <p class="card-sub">Il provino è fermo, l'aria si muove e il pavimento scorre: lo strato limite parassita sul pavimento viene annullato.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 04: Divergente -->
+    <div class="card" data-modal="modal-divergent">
+      <div class="card-number">04</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <path d="M 6 30 L 38 22 L 58 12 L 58 52 L 38 42 L 6 34 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="14" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <polygon points="14,32 18,29 18,35" fill="currentColor"/>
+      </svg>
+      <h3 class="card-title">Diffusore (Divergente)</h3>
+      <p class="card-sub">Sezione che si allarga: l'aria rallenta e, per Bernoulli, recupera pressione statica riducendo il lavoro della ventola.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 05: Reynolds -->
+    <div class="card" data-theme="blue" data-modal="modal-reynolds">
+      <div class="card-number">05</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="20" cy="32" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M 4 26 Q 12 26, 18 28" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M 4 32 Q 12 32, 18 32" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M 4 38 Q 12 38, 18 36" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M 30 28 Q 38 26, 42 30 Q 46 34, 50 28 Q 54 22, 58 30" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M 30 35 Q 38 38, 42 33 Q 46 28, 50 36 Q 54 42, 58 34" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <h3 class="card-title">Numero di Reynolds</h3>
+      <p class="card-sub">Il parametro adimensionale che governa la transizione laminare→turbolento e la similitudine tra modello e veicolo reale.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 06: Similitudine -->
+    <div class="card" data-theme="blue" data-modal="modal-similitude">
+      <div class="card-number">06</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="38" width="20" height="12" stroke="currentColor" stroke-width="2" fill="none" rx="2"/>
+        <rect x="34" y="26" width="28" height="20" stroke="currentColor" stroke-width="2" fill="none" rx="2"/>
+        <path d="M 26 44 L 34 36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <text x="14" y="60" font-family="JetBrains Mono, monospace" font-size="6" fill="currentColor">1:4</text>
+        <text x="44" y="60" font-family="JetBrains Mono, monospace" font-size="6" fill="currentColor">1:1</text>
+      </svg>
+      <h3 class="card-title">Similitudine & Problema della Scala</h3>
+      <p class="card-sub">Trasferire i risultati dal modello in scala al veicolo reale richiede l'invarianza dei numeri adimensionali. Quasi mai possibile in pieno.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 07: Validazione ibrida CFD -->
+    <div class="card" data-modal="modal-cfd">
+      <div class="card-number">07</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="8" y="12" width="48" height="32" stroke="currentColor" stroke-width="2" fill="none" rx="2"/>
+        <path d="M 14 36 L 20 28 L 26 32 L 34 22 L 42 28 L 50 18" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="20" cy="28" r="1.5" fill="currentColor"/>
+        <circle cx="34" cy="22" r="1.5" fill="currentColor"/>
+        <circle cx="50" cy="18" r="1.5" fill="currentColor"/>
+        <line x1="20" y1="48" x2="44" y2="48" stroke="currentColor" stroke-width="2"/>
+        <line x1="32" y1="44" x2="32" y2="52" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <h3 class="card-title">CFD & Validazione Sperimentale</h3>
+      <p class="card-sub">La simulazione numerica accelera il design, ma il banco prova fisico resta lo strumento di validazione finale e di calibrazione dei modelli.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+    <!-- CARD 08: Storia Pininfarina -->
+    <div class="card" data-theme="amber" data-modal="modal-history">
+      <div class="card-number">08</div>
+      <svg class="card-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="32" y1="14" x2="32" y2="32" stroke="currentColor" stroke-width="2"/>
+        <line x1="32" y1="32" x2="44" y2="38" stroke="currentColor" stroke-width="2"/>
+        <circle cx="32" cy="32" r="2" fill="currentColor"/>
+        <text x="32" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="currentColor">1930 — 2026</text>
+      </svg>
+      <h3 class="card-title">Pininfarina: la storia</h3>
+      <p class="card-sub">Da carrozzeria artigianale del 1930 al laboratorio di aerodinamica più rinomato d'Italia: il filo dell'innovazione attraverso quattro generazioni.</p>
+      <span class="card-cta">Approfondisci</span>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-author">
+    <span class="footer-author-label">Autore</span>
+    <span class="footer-author-name">Riccardo Farina</span>
+    <span class="footer-author-class">— 3<sup>a</sup> ACA</span>
+  </div>
+  <div>Infografica interattiva · Materiale didattico per <span class="footer-mark">Costruzioni Aeronautiche</span></div>
+  <div style="margin-top: 6px; opacity: 0.6;">Le card sono cliccabili — premi <kbd>ESC</kbd> per chiudere</div>
+</footer>
+
+<!-- ================================================================
+     MODALI
+     ================================================================ -->
+<div class="modal-backdrop" id="backdrop">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-eyebrow" id="modal-eyebrow">— Componente</div>
+        <div class="modal-title" id="modal-title">Titolo</div>
+      </div>
+      <button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   CONTENUTI DEGLI APPROFONDIMENTI
+   ================================================================ */
+const CONTENT = {
+
+  /* ---------------------------------------------------------------- */
+  'modal-honeycomb': {
+    eyebrow: '— 01 · Condizionamento del flusso',
+    title: 'Camera di Calma & Nido d\'Ape',
+    body: `
+      <h3>Funzione fisica</h3>
+      <p>Prima della camera di prova, l'aria proveniente dal ramo di ritorno del circuito chiuso possiede vortici di
+      varia scala e componenti trasversali di velocità non trascurabili. Il compito della camera di calma è
+      <strong>condizionare il flusso</strong> in modo che entri nel convergente con direzione assiale, uniforme e con
+      bassa intensità di turbolenza.</p>
+
+      <h3>Il meccanismo del nido d'ape</h3>
+      <p>Il nido d'ape è una matrice di canali esagonali (tipicamente con rapporto lunghezza/diametro
+      idraulico <em>L/d<sub>h</sub></em> ≈ 6 ÷ 10). Funziona in due modi:</p>
+      <ul>
+        <li><strong>Soppressione delle componenti trasversali</strong>: ogni cella forza il fluido a muoversi
+        parallelamente al proprio asse. Le componenti <em>v<sub>y</sub></em>, <em>v<sub>z</sub></em> vengono
+        dissipate per attrito sulle pareti.</li>
+        <li><strong>Frantumazione dei macro-vortici</strong>: i vortici di scala maggiore del diametro della cella
+        non sopravvivono al passaggio. La loro energia viene trasferita a vortici di scala più piccola che
+        decadono rapidamente per dissipazione viscosa (cascata di Kolmogorov).</li>
+      </ul>
+
+      <h4>A valle: le reti raddrizzatrici (screens)</h4>
+      <p>Dopo il nido d'ape vengono tipicamente installate una o più reti metalliche a maglia fine. Il loro
+      coefficiente di perdita di carico <em>K</em> riduce ulteriormente l'intensità di turbolenza secondo la
+      relazione approssimata di Prandtl:</p>
+
+      <div class="formula">
+        <span class="var">Tu<sub>out</sub></span> ≈ <span class="var">Tu<sub>in</sub></span> · (1 + <span class="var">K</span>)<sup>−1</sup><br>
+        <span class="lbl">dove Tu = √(u′²) / U è l'intensità di turbolenza</span>
+      </div>
+
+      <h3>Schema della cascata di scale</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ingresso turbolento -->
+          <g transform="translate(40, 60)">
+            <text x="0" y="-10" font-family="JetBrains Mono, monospace" font-size="11" fill="#a4b0bf">IN: Tu ≈ 5–8%</text>
+            <circle cx="20" cy="40" r="18" fill="none" stroke="#ef5350" stroke-width="2"/>
+            <circle cx="60" cy="20" r="14" fill="none" stroke="#ef5350" stroke-width="2"/>
+            <circle cx="80" cy="60" r="22" fill="none" stroke="#ef5350" stroke-width="2"/>
+          </g>
+
+          <!-- Nido d'ape -->
+          <g transform="translate(220, 40)">
+            <text x="40" y="0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4dd0e1">NIDO D'APE</text>
+            <g fill="none" stroke="#4dd0e1" stroke-width="1.2">
+              <polygon points="20,20 32,26 32,38 20,44 8,38 8,26"/>
+              <polygon points="44,20 56,26 56,38 44,44 32,38 32,26"/>
+              <polygon points="68,20 80,26 80,38 68,44 56,38 56,26"/>
+              <polygon points="20,44 32,50 32,62 20,68 8,62 8,50"/>
+              <polygon points="44,44 56,50 56,62 44,68 32,62 32,50"/>
+              <polygon points="68,44 80,50 80,62 68,68 56,62 56,50"/>
+              <polygon points="20,68 32,74 32,86 20,92 8,86 8,74"/>
+              <polygon points="44,68 56,74 56,86 44,92 32,86 32,74"/>
+              <polygon points="68,68 80,74 80,86 68,92 56,86 56,74"/>
+            </g>
+          </g>
+
+          <!-- Reti -->
+          <g transform="translate(370, 60)">
+            <text x="30" y="-10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4dd0e1">RETI</text>
+            <g stroke="#4dd0e1" stroke-width="0.7">
+              <line x1="0" y1="0" x2="0" y2="80"/>
+              <line x1="10" y1="0" x2="10" y2="80"/>
+              <line x1="20" y1="0" x2="20" y2="80"/>
+              <line x1="30" y1="0" x2="30" y2="80"/>
+              <line x1="40" y1="0" x2="40" y2="80"/>
+              <line x1="50" y1="0" x2="50" y2="80"/>
+              <line x1="60" y1="0" x2="60" y2="80"/>
+            </g>
+          </g>
+
+          <!-- Uscita laminare -->
+          <g transform="translate(490, 70)">
+            <text x="0" y="-10" font-family="JetBrains Mono, monospace" font-size="11" fill="#a4b0bf">OUT: Tu &lt; 1%</text>
+            <line x1="0" y1="10" x2="80" y2="10" stroke="#4dd0e1" stroke-width="1.5"/>
+            <line x1="0" y1="25" x2="80" y2="25" stroke="#4dd0e1" stroke-width="1.5"/>
+            <line x1="0" y1="40" x2="80" y2="40" stroke="#4dd0e1" stroke-width="1.5"/>
+            <line x1="0" y1="55" x2="80" y2="55" stroke="#4dd0e1" stroke-width="1.5"/>
+          </g>
+
+          <!-- Frecce -->
+          <g stroke="#6b7686" stroke-width="1.5" fill="none">
+            <path d="M 165 100 L 215 100" marker-end="url(#arrowG)"/>
+            <path d="M 335 100 L 365 100" marker-end="url(#arrowG)"/>
+            <path d="M 455 100 L 485 100" marker-end="url(#arrowG)"/>
+          </g>
+          <defs>
+            <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7686"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Applicazione · Costruzioni aeronautiche</span>
+        <div class="ex-title">Galleria di prova per profili alari NACA in regime subsonico</div>
+        <p>Nelle gallerie aeronautiche per il rilievo della polare <em>C_L</em> − <em>C_D</em> di un profilo
+        alare, l'intensità di turbolenza in ingresso alla camera di prova deve scendere al di sotto dell'<strong>0,1%</strong>
+        per non innescare prematuramente la transizione dello strato limite sull'estradosso. Senza un nido d'ape
+        e almeno tre reti raddrizzatrici, il numero di Reynolds critico di transizione misurato sarebbe
+        sistematicamente sottostimato rispetto al volo reale, falsando il calcolo della resistenza di profilo.</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-convergent': {
+    eyebrow: '— 02 · Accelerazione del flusso',
+    title: 'Condotto Convergente',
+    body: `
+      <h3>Principio: l'equazione di continuità</h3>
+      <p>Per un fluido incomprimibile (ipotesi ragionevole per l'aria a Mach &lt; 0,3, regime in cui opera la
+      Pininfarina) la conservazione della massa lungo un tubo di flusso impone:</p>
+
+      <div class="formula">
+        <span class="var">ρ · A<sub>1</sub> · V<sub>1</sub></span> = <span class="var">ρ · A<sub>2</sub> · V<sub>2</sub></span><br>
+        ⟹ &nbsp; <span class="var">A<sub>1</sub> · V<sub>1</sub></span> = <span class="var">A<sub>2</sub> · V<sub>2</sub></span>&nbsp;&nbsp;&nbsp;
+        <span class="lbl">(portata volumetrica costante)</span>
+      </div>
+
+      <p>Se l'area si restringe da <em>A<sub>1</sub></em> ad <em>A<sub>2</sub></em>, la velocità deve aumentare
+      del rapporto inverso. Si definisce <strong>rapporto di contrazione</strong>:</p>
+
+      <div class="formula">
+        <span class="var">CR</span> = <span class="var">A<sub>1</sub></span> / <span class="var">A<sub>2</sub></span> = <span class="var">V<sub>2</sub></span> / <span class="var">V<sub>1</sub></span>
+      </div>
+
+      <p>Nelle gallerie del vento di qualità si adotta <em>CR</em> tipicamente compreso tra 6 e 12.</p>
+
+      <h3>Effetto secondario: appiattimento del profilo di velocità</h3>
+      <p>L'accelerazione non si limita ad alzare il modulo della velocità. La componente assiale subisce
+      un'amplificazione tale da rendere trascurabili le sue disomogeneità trasversali. Se chiamiamo
+      <em>Δu/u</em> la disuniformità relativa del profilo:</p>
+
+      <div class="formula">
+        <span class="var">(Δu/u)<sub>out</sub></span> ≈ <span class="var">(Δu/u)<sub>in</sub></span> / <span class="var">CR<sup>2</sup></span>
+      </div>
+
+      <p>Un convergente con <em>CR</em> = 10 riduce le disuniformità di un fattore 100. È questo, più ancora
+      che l'accelerazione, il vero motivo per cui il convergente è indispensabile.</p>
+
+      <h3>Schema di accelerazione</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Profilo convergente -->
+          <path d="M 40 30 L 480 90 L 480 130 L 40 190 Z" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5"/>
+
+          <!-- Profilo di velocità in ingresso (disomogeneo) -->
+          <g stroke="#ef5350" stroke-width="1.8" fill="none">
+            <path d="M 40 35 L 60 38 L 80 36"/>
+            <path d="M 40 60 L 70 70 L 80 60"/>
+            <path d="M 40 90 L 75 105 L 80 90"/>
+            <path d="M 40 120 L 75 110 L 80 120"/>
+            <path d="M 40 150 L 70 145 L 80 150"/>
+            <path d="M 40 180 L 65 175 L 80 180"/>
+            <path d="M 40 185 L 60 184 L 80 185"/>
+          </g>
+          <text x="60" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ef5350">V₁ basso, disomogeneo</text>
+
+          <!-- Profilo di velocità in uscita (uniforme) -->
+          <g stroke="#4dd0e1" stroke-width="2" fill="none">
+            <path d="M 460 95 L 540 95"/>
+            <path d="M 460 105 L 540 105"/>
+            <path d="M 460 115 L 540 115"/>
+            <path d="M 460 125 L 540 125"/>
+          </g>
+          <text x="500" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4dd0e1">V₂ alto, uniforme</text>
+
+          <!-- Etichette aree -->
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#a4b0bf">
+            <text x="60" y="208" text-anchor="middle">A₁</text>
+            <text x="495" y="148" text-anchor="middle">A₂</text>
+          </g>
+
+          <!-- Indicazione CR -->
+          <text x="260" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#ffb74d">
+            CR = A₁/A₂
+          </text>
+        </svg>
+      </div>
+
+      <div class="proof-box">
+        <div class="proof-tag">Dimostrazione</div>
+        <p>Considera due sezioni del tubo di flusso. Per la conservazione della massa, in regime stazionario,
+        la portata massica <em>ṁ</em> è costante:</p>
+        <div class="formula" style="margin: 8px 0;">
+          <span class="var">ṁ</span> = ∫∫<sub>A</sub> ρ <span class="var">v</span> · n̂ dA = cost.
+        </div>
+        <p>Per fluido incomprimibile (ρ = cost.) e flusso uniforme nelle sezioni di interesse:
+        <em>ρ V<sub>1</sub> A<sub>1</sub></em> = <em>ρ V<sub>2</sub> A<sub>2</sub></em>, da cui la tesi.</p>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Esempio numerico · Aeronautica</span>
+        <div class="ex-title">Dimensionamento del convergente per una camera di prova di profili alari</div>
+        <p>Si vuole una velocità in camera di prova <em>V<sub>2</sub></em> = 60 m/s con sezione di prova quadrata 1 m × 1 m
+        (<em>A<sub>2</sub></em> = 1 m²). Se si sceglie <em>CR</em> = 9, la camera di calma deve avere:</p>
+        <div class="formula" style="margin: 10px 0;">
+          <span class="var">A<sub>1</sub></span> = CR · A<sub>2</sub> = 9 · 1 = <strong>9 m²</strong> &nbsp;⟹&nbsp; lato ≈ 3 m<br>
+          <span class="var">V<sub>1</sub></span> = V<sub>2</sub> / CR = 60 / 9 ≈ <strong>6,7 m/s</strong>
+        </div>
+        <p>La velocità così bassa in camera di calma permette al nido d'ape di lavorare in condizioni ottimali
+        (basso <em>Re</em> nelle celle) e rende efficaci le reti raddrizzatrici.</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-testchamber': {
+    eyebrow: '— 03 · Sede della misura',
+    title: 'Camera di Prova & Tappeto Mobile',
+    body: `
+      <h3>Il problema dello strato limite parassita</h3>
+      <p>In una galleria del vento <strong>tradizionale</strong> il modello è fermo e l'aria si muove. Sul pavimento
+      della camera di prova, per la condizione di aderenza (no-slip), si sviluppa uno strato limite di spessore
+      <em>δ</em> in cui la velocità passa da 0 (al suolo) al valore asintotico <em>V<sub>∞</sub></em>.</p>
+
+      <p>Nel mondo reale invece <strong>l'auto si muove e il suolo è fermo rispetto al riferimento inerziale</strong>:
+      nel sistema di riferimento solidale all'auto, è il suolo che le scorre sotto a velocità <em>V<sub>∞</sub></em>,
+      <em>senza</em> strato limite.</p>
+
+      <p>Lo strato limite parassita della galleria altera:</p>
+      <ul>
+        <li>il flusso sotto la scocca (sottosterzo aerodinamico, effetto suolo, ground effect);</li>
+        <li>la pressione integrale sotto il veicolo, quindi la <strong>deportanza</strong>;</li>
+        <li>il <strong>coefficiente di resistenza C<sub>D</sub></strong> (in italiano spesso <em>C<sub>x</sub></em>).</li>
+      </ul>
+
+      <h3>Stima dello spessore dello strato limite parassita</h3>
+      <p>Per un pavimento liscio a flusso turbolento (formula di Blasius modificata per regime turbolento):</p>
+      <div class="formula">
+        <span class="var">δ(x)</span> ≈ 0,37 · <span class="var">x</span> · Re<sub>x</sub><sup>−1/5</sup>
+      </div>
+      <p>Per <em>x</em> = 6 m (lunghezza tipica della camera di prova) e <em>V<sub>∞</sub></em> = 60 m/s in aria
+      standard (<em>ν</em> ≈ 1,5 · 10<sup>−5</sup> m²/s):</p>
+      <div class="formula">
+        <span class="var">Re<sub>x</sub></span> = V·x/ν = (60·6)/(1,5·10⁻⁵) = 2,4 · 10<sup>7</sup><br>
+        <span class="var">δ</span> ≈ 0,37 · 6 · (2,4·10⁷)<sup>−0,2</sup> ≈ <strong>75 mm</strong>
+      </div>
+      <p>Uno strato limite di 7-8 cm è dell'ordine di grandezza della luce sotto la scocca di un'auto sportiva:
+      è inaccettabile. Da qui la necessità del <strong>tappeto mobile</strong>.</p>
+
+      <h3>Il tappeto mobile (Moving Ground)</h3>
+      <p>Un nastro rigido trasla a velocità <em>V<sub>belt</sub></em> = <em>V<sub>∞</sub></em>, ricreando la
+      condizione cinematica del flusso reale: ai bordi del nastro la velocità relativa pavimento-aria è zero,
+      <strong>e quindi non si sviluppa alcuno strato limite parassita</strong>.</p>
+
+      <p>Per non ricreare un piccolo strato limite a monte del modello (dovuto al pavimento fisso che precede il
+      nastro), la galleria Pininfarina integra anche <em>sistemi di aspirazione (boundary layer suction)</em>
+      immediatamente a monte del tappeto.</p>
+
+      <h3>Confronto schematico: con e senza tappeto mobile</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Schema senza tappeto -->
+          <g transform="translate(0, 0)">
+            <text x="150" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#ef5350">SENZA TAPPETO MOBILE</text>
+            <!-- Auto -->
+            <g transform="translate(110, 60)">
+              <path d="M 0 30 L 12 15 L 40 10 L 75 12 L 100 25 L 105 38 L 5 38 Z" fill="#5c9eff"/>
+              <circle cx="22" cy="38" r="6" fill="#161c26" stroke="#4dd0e1"/>
+              <circle cx="85" cy="38" r="6" fill="#161c26" stroke="#4dd0e1"/>
+            </g>
+            <!-- Suolo fisso -->
+            <line x1="40" y1="105" x2="260" y2="105" stroke="#6b7686" stroke-width="2"/>
+            <!-- Strato limite -->
+            <path d="M 40 105 Q 100 80, 260 78" fill="none" stroke="#ef5350" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="240" y="74" font-family="JetBrains Mono, monospace" font-size="9" fill="#ef5350">δ ≈ 75 mm</text>
+            <!-- Profilo velocità -->
+            <g stroke="#ef5350" stroke-width="1.5" fill="none">
+              <path d="M 250 75 L 252 78"/>
+              <path d="M 250 80 L 254 85"/>
+              <path d="M 250 90 L 256 95"/>
+              <path d="M 250 100 L 252 105"/>
+            </g>
+            <text x="40" y="120" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7686">pavimento (V=0)</text>
+          </g>
+
+          <!-- Schema con tappeto -->
+          <g transform="translate(0, 150)">
+            <text x="150" y="0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4dd0e1">CON TAPPETO MOBILE</text>
+            <!-- Auto -->
+            <g transform="translate(110, 40)">
+              <path d="M 0 30 L 12 15 L 40 10 L 75 12 L 100 25 L 105 38 L 5 38 Z" fill="#5c9eff"/>
+              <circle cx="22" cy="38" r="6" fill="#161c26" stroke="#4dd0e1"/>
+              <circle cx="85" cy="38" r="6" fill="#161c26" stroke="#4dd0e1"/>
+            </g>
+            <!-- Nastro -->
+            <rect x="40" y="80" width="220" height="6" fill="#ffb74d"/>
+            <g stroke="#ffb74d" stroke-width="1" fill="none">
+              <path d="M 50 92 L 58 92" marker-end="url(#arr2)"/>
+              <path d="M 90 92 L 98 92" marker-end="url(#arr2)"/>
+              <path d="M 130 92 L 138 92" marker-end="url(#arr2)"/>
+              <path d="M 170 92 L 178 92" marker-end="url(#arr2)"/>
+              <path d="M 210 92 L 218 92" marker-end="url(#arr2)"/>
+            </g>
+            <text x="150" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb74d">V_nastro = V_∞ &nbsp; ⟹ &nbsp; δ ≈ 0</text>
+          </g>
+
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb74d"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Trasferibilità · Aeronautica</span>
+        <div class="ex-title">Effetto suolo nel decollo e atterraggio</div>
+        <p>Lo stesso problema esiste in aeronautica per lo studio dell'<strong>effetto suolo</strong>
+        (interazione ala-pista durante decollo e atterraggio). In gallerie aeronautiche dedicate, si adottano
+        soluzioni analoghe: <em>moving belt</em> sotto il modello dell'ala e aspirazione dello strato limite
+        a monte. L'effetto suolo aumenta C_L (per riduzione della vorticità d'estremità) e diminuisce C_D,
+        e per misurarlo correttamente serve la stessa cura cinematica delle gallerie automotive.</p>
+      </div>
+
+      <h3>Dati tecnici della camera Pininfarina</h3>
+      <table class="data-table">
+        <tr><th>Parametro</th><th>Valore</th></tr>
+        <tr><td>Lunghezza camera</td><td>8,5 m</td></tr>
+        <tr><td>Larghezza × Altezza</td><td>9,5 m × 4 m</td></tr>
+        <tr><td>Area utile flusso</td><td>≈ 11 m² (semicircolare)</td></tr>
+        <tr><td>Lunghezza tappeto mobile</td><td>6,5 m</td></tr>
+        <tr><td>Velocità massima nastro</td><td>250 km/h ≈ 69 m/s</td></tr>
+        <tr><td>Piattaforma rotante</td><td>Ø 7,6 m, rotazione 360°</td></tr>
+      </table>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-divergent': {
+    eyebrow: '— 04 · Recupero energetico',
+    title: 'Diffusore (Divergente)',
+    body: `
+      <h3>Funzione: rallentare e riconvertire energia cinetica in pressione</h3>
+      <p>All'uscita della camera di prova l'aria è alla massima velocità e alla minima pressione statica del
+      circuito. Se lasciassimo che l'aria tornasse alla ventola a questa velocità, il lavoro richiesto per
+      mantenere la portata sarebbe proibitivo: la potenza assorbita scala con il cubo della velocità.</p>
+
+      <p>Il diffusore è quindi un convergente "al contrario": una sezione che si <strong>allarga</strong>
+      progressivamente. Per continuità (<em>A · V</em> = cost.) la velocità diminuisce. Per il <strong>principio
+      di Bernoulli</strong>, lungo una linea di corrente in regime stazionario, incomprimibile e a viscosità
+      trascurabile:</p>
+
+      <div class="formula">
+        <span class="var">p</span> + ½ <span class="var">ρ V²</span> + <span class="var">ρ g z</span> = costante<br>
+        <span class="lbl">(trascurando g·z perché orizzontale)</span>
+      </div>
+
+      <p>Se <em>V</em> diminuisce, allora <em>p</em> (pressione statica) deve aumentare per conservare la somma:
+      questo è il <strong>recupero di pressione</strong>.</p>
+
+      <h3>Coefficiente di recupero di pressione</h3>
+      <div class="formula">
+        <span class="var">C<sub>p</sub></span> = (p<sub>out</sub> − p<sub>in</sub>) / (½ ρ V<sub>in</sub>²)<br>
+        <span class="lbl">idealmente (Bernoulli):</span> <span class="var">C<sub>p,id</sub></span> = 1 − (A<sub>in</sub>/A<sub>out</sub>)²
+      </div>
+
+      <p>Per un rapporto di aree <em>A<sub>out</sub>/A<sub>in</sub></em> = 2,5, si ha
+      C<sub>p,id</sub> = 1 − (1/2,5)² ≈ 0,84: l'84% della pressione dinamica viene riconvertita in pressione statica.</p>
+
+      <h3>Il vincolo critico: angolo di divergenza e separazione</h3>
+      <p>Non si può aprire un diffusore quanto si vuole. Se l'angolo di semi-apertura supera ≈ 7°, lo
+      <strong>strato limite si stacca</strong> dalle pareti (separazione): si formano bolle di ricircolo, vortici
+      e il recupero di pressione crolla.</p>
+
+      <div class="formula">
+        <span class="var">2θ<sub>opt</sub></span> ≈ 6° − 8°&nbsp;&nbsp;&nbsp;<span class="lbl">angolo di apertura totale ottimale</span>
+      </div>
+
+      <p>Per questo motivo, per raggiungere rapporti di area elevati, il diffusore deve essere lungo. Nei
+      circuiti chiusi reali, sezioni divergenti seguite da curve a 90° con palette guida (turning vanes)
+      consentono di mantenere il flusso attaccato e di gestire la geometria.</p>
+
+      <h3>Visualizzazione: flusso attaccato vs separato</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Caso buono -->
+          <g transform="translate(20, 0)">
+            <text x="130" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4dd0e1">DIFFUSORE BEN PROGETTATO · 2θ ≈ 7°</text>
+            <path d="M 20 60 L 240 35 L 240 95 L 20 70 Z" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5"/>
+            <g stroke="#4dd0e1" stroke-width="1.5" fill="none">
+              <path d="M 30 63 Q 130 55, 230 50"/>
+              <path d="M 30 65 Q 130 60, 230 60"/>
+              <path d="M 30 67 Q 130 65, 230 70"/>
+              <path d="M 30 69 Q 130 70, 230 80"/>
+            </g>
+            <text x="130" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#a4b0bf">flusso attaccato, C_p elevato</text>
+          </g>
+
+          <!-- Caso cattivo -->
+          <g transform="translate(20, 150)">
+            <text x="130" y="0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#ef5350">DIFFUSORE TROPPO APERTO · 2θ &gt; 15°</text>
+            <path d="M 20 35 L 240 5 L 240 105 L 20 75 Z" fill="#1e2632" stroke="#ef5350" stroke-width="1.5"/>
+            <!-- Flusso staccato con vortici -->
+            <g stroke="#ef5350" stroke-width="1.5" fill="none">
+              <path d="M 30 50 Q 80 50, 130 55"/>
+              <circle cx="180" cy="20" r="8" stroke-dasharray="2 2"/>
+              <circle cx="200" cy="85" r="10" stroke-dasharray="2 2"/>
+              <circle cx="160" cy="90" r="6" stroke-dasharray="2 2"/>
+              <path d="M 130 55 Q 160 60, 230 55"/>
+            </g>
+            <text x="130" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#a4b0bf">separazione, perdita di C_p, vortici</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Esempio · Costruzioni aeronautiche</span>
+        <div class="ex-title">Diffusore subsonico in coda al canale di un turbofan</div>
+        <p>Lo stesso concetto governa il <strong>diffusore d'ingresso</strong> di un motore turbofan moderno:
+        l'aria captata dalla presa dinamica viene rallentata da circa Mach 0,8 (in crociera) a Mach 0,4
+        prima di raggiungere il fan, recuperando pressione statica. Anche qui il vincolo è il distacco dello
+        strato limite: la presa è progettata con curvature interne dolci e a volte palette deflettrici. Una
+        separazione comporterebbe <em>compressor stall</em>, instabilità e cali drammatici di efficienza
+        propulsiva.</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-reynolds': {
+    eyebrow: '— 05 · Parametro fondamentale',
+    title: 'Il Numero di Reynolds',
+    body: `
+      <h3>Definizione</h3>
+      <p>Il numero di Reynolds è una grandezza adimensionale che misura il rapporto tra le forze inerziali e
+      le forze viscose agenti su un elemento fluido in moto:</p>
+
+      <div class="formula">
+        <span class="var">Re</span> = ρ V L / μ = V L / ν<br>
+        <span class="lbl">ρ = densità · V = velocità · L = lunghezza caratteristica · μ = viscosità dinamica · ν = μ/ρ viscosità cinematica</span>
+      </div>
+
+      <h3>Interpretazione fisica</h3>
+      <p>Il numero di Reynolds nasce in modo naturale adimensionalizzando le equazioni di Navier-Stokes. Il
+      termine convettivo (<em>ρ v · ∇v</em>) rappresenta le forze inerziali; il termine viscoso
+      (<em>μ ∇²v</em>) rappresenta le forze viscose. Il loro rapporto, calcolato dimensionalmente, è
+      proprio <em>Re</em>.</p>
+
+      <ul>
+        <li><strong>Re bassi</strong> (≲ 10³ per un cilindro): le forze viscose dominano. Il flusso è <strong>laminare</strong>:
+        gli strati di fluido scorrono ordinatamente senza miscelazione macroscopica.</li>
+        <li><strong>Re alti</strong> (≳ 10⁵): le forze inerziali dominano. Il flusso diventa <strong>turbolento</strong>:
+        miscelazione caotica, vortici di scale diverse, fluttuazioni di velocità e pressione.</li>
+        <li>In mezzo, una <strong>regione di transizione</strong> sensibile alle condizioni iniziali e alle
+        perturbazioni (rugosità superficiale, vibrazioni, turbolenza esterna).</li>
+      </ul>
+
+      <h3>Curva di transizione su lastra piana</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Assi -->
+          <line x1="60" y1="200" x2="560" y2="200" stroke="#6b7686" stroke-width="1.5"/>
+          <line x1="60" y1="40" x2="60" y2="200" stroke="#6b7686" stroke-width="1.5"/>
+          <text x="310" y="225" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#a4b0bf">Re_x = V·x/ν</text>
+          <text x="35" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#a4b0bf" transform="rotate(-90, 35, 120)">C_f</text>
+
+          <!-- Zona laminare -->
+          <path d="M 60 80 Q 150 100, 240 130" fill="none" stroke="#4dd0e1" stroke-width="2.5"/>
+          <text x="140" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4dd0e1">LAMINARE</text>
+          <text x="140" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">C_f = 0,664/√Re_x</text>
+
+          <!-- Transizione -->
+          <path d="M 240 130 Q 290 90, 340 100" fill="none" stroke="#ffb74d" stroke-width="2.5" stroke-dasharray="6 3"/>
+          <text x="290" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb74d">TRANSIZIONE</text>
+          <text x="290" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">Re ≈ 5·10⁵</text>
+
+          <!-- Turbolento -->
+          <path d="M 340 100 Q 440 130, 550 160" fill="none" stroke="#ef5350" stroke-width="2.5"/>
+          <text x="450" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ef5350">TURBOLENTO</text>
+          <text x="450" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">C_f = 0,0592/Re_x^(1/5)</text>
+
+          <!-- Asse x marker -->
+          <line x1="240" y1="200" x2="240" y2="205" stroke="#6b7686"/>
+          <text x="240" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">5·10⁵</text>
+        </svg>
+      </div>
+
+      <h3>Ordini di grandezza tipici</h3>
+      <table class="data-table">
+        <tr><th>Sistema</th><th>L</th><th>V</th><th>Re</th></tr>
+        <tr><td>Batterio in acqua</td><td>1 μm</td><td>10 μm/s</td><td>10⁻⁵</td></tr>
+        <tr><td>Ala di modello (scala 1:4)</td><td>0,3 m</td><td>50 m/s</td><td>10⁶</td></tr>
+        <tr><td>Auto reale a 120 km/h</td><td>4 m</td><td>33 m/s</td><td>9·10⁶</td></tr>
+        <tr><td>Ala di velivolo commerciale</td><td>4 m</td><td>250 m/s</td><td>7·10⁷</td></tr>
+      </table>
+
+      <div class="proof-box">
+        <div class="proof-tag">Dimostrazione · adimensionalizzazione di Navier-Stokes</div>
+        <p>Le equazioni di Navier-Stokes per fluido incomprimibile, in forma dimensionale:</p>
+        <div class="formula" style="margin: 8px 0;">
+          ρ (∂v/∂t + v · ∇v) = −∇p + μ ∇²v
+        </div>
+        <p>Introduciamo grandezze di riferimento: <em>L</em> (lunghezza), <em>V</em> (velocità),
+        <em>T = L/V</em> (tempo), <em>P = ρV²</em> (pressione dinamica). Definiamo le variabili adimensionali
+        <em>x* = x/L</em>, <em>v* = v/V</em>, <em>p* = p/P</em>, <em>t* = t/T</em>. Sostituendo si ottiene:</p>
+        <div class="formula" style="margin: 8px 0;">
+          ∂v*/∂t* + v* · ∇*v* = −∇*p* + <strong>(μ/ρVL)</strong> ∇*²v*
+        </div>
+        <p>Il coefficiente del termine viscoso è <strong>1/Re</strong>. Quando Re → ∞, il termine viscoso
+        diventa trascurabile e le equazioni si riducono a quelle di Eulero (fluido ideale). Quando Re → 0, il
+        termine inerziale è trascurabile (regime di Stokes).</p>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Applicazione · Aerodinamica del velivolo</span>
+        <div class="ex-title">Reynolds di crociera di un Airbus A320</div>
+        <p>Corda media aerodinamica <em>L</em> ≈ 4 m, velocità di crociera <em>V</em> ≈ 240 m/s,
+        quota 11 000 m con <em>ν</em> ≈ 3,5·10⁻⁵ m²/s (aria rarefatta e fredda):</p>
+        <div class="formula" style="margin: 8px 0;">
+          Re = (240 · 4) / (3,5·10⁻⁵) ≈ <strong>2,7 · 10⁷</strong>
+        </div>
+        <p>Riprodurre questo valore in galleria del vento su un modello in scala 1:10 (L = 0,4 m), con
+        aria a temperatura ambiente (ν ≈ 1,5·10⁻⁵ m²/s), richiederebbe una velocità V = Re·ν/L =
+        (2,7·10⁷ · 1,5·10⁻⁵) / 0,4 ≈ <strong>1000 m/s</strong>, ovvero <em>Mach 3</em>: assolutamente
+        irrealizzabile in regime subsonico incomprimibile. Da qui la necessità delle gallerie pressurizzate
+        o criogeniche (es. ETW, European Transonic Windtunnel).</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-similitude': {
+    eyebrow: '— 06 · Trasferibilità modello → realtà',
+    title: 'Similitudine Aerodinamica & Problema della Scala',
+    body: `
+      <h3>Il principio</h3>
+      <p>Due flussi sono <strong>aerodinamicamente simili</strong> se i loro campi di velocità e pressione,
+      normalizzati con grandezze di riferimento, sono identici. Affinché ciò avvenga occorre rispettare tre
+      forme di similitudine:</p>
+
+      <ol>
+        <li><strong>Geometrica</strong>: il modello è una riproduzione in scala fedele del prototipo.</li>
+        <li><strong>Cinematica</strong>: i campi di velocità sono proporzionali (stesso profilo, scalato).</li>
+        <li><strong>Dinamica</strong>: i rapporti tra le forze (inerziali, viscose, di pressione, gravitazionali)
+        sono identici nei due casi.</li>
+      </ol>
+
+      <p>La similitudine dinamica si traduce nella richiesta che <strong>tutti i numeri adimensionali rilevanti
+      siano uguali</strong> nel modello e nel prototipo. In aerodinamica subsonica i principali sono:</p>
+
+      <table class="data-table">
+        <tr><th>Numero</th><th>Definizione</th><th>Significato</th></tr>
+        <tr><td>Reynolds</td><td>Re = ρVL/μ</td><td>Inerzia / viscosità</td></tr>
+        <tr><td>Mach</td><td>M = V/a</td><td>Inerzia / comprimibilità</td></tr>
+        <tr><td>Froude</td><td>Fr = V/√(gL)</td><td>Inerzia / gravità</td></tr>
+        <tr><td>Strouhal</td><td>St = fL/V</td><td>Frequenza di distacco vortici</td></tr>
+      </table>
+
+      <h3>Il dilemma della scala</h3>
+      <p>Consideriamo un veicolo reale (pedice <em>r</em>) e un modello in scala <em>k</em> = 1/n (pedice <em>m</em>):</p>
+      <div class="formula">
+        L<sub>m</sub> = L<sub>r</sub> / n
+      </div>
+      <p>Per conservare Reynolds:</p>
+      <div class="formula">
+        Re<sub>m</sub> = Re<sub>r</sub> &nbsp;⟹&nbsp; <span class="var">ρ<sub>m</sub> V<sub>m</sub> L<sub>m</sub></span> / μ<sub>m</sub> = <span class="var">ρ<sub>r</sub> V<sub>r</sub> L<sub>r</sub></span> / μ<sub>r</sub>
+      </div>
+      <p>Se modello e prototipo lavorano in aria a temperatura ambiente (ρ e μ uguali), allora:</p>
+      <div class="formula">
+        V<sub>m</sub> = V<sub>r</sub> · (L<sub>r</sub> / L<sub>m</sub>) = V<sub>r</sub> · n
+      </div>
+      <p>Un modello 1:4 dovrebbe quindi essere testato a una velocità <strong>4 volte</strong> superiore al
+      vero. Per un'auto reale a 120 km/h (33 m/s) → modello a 480 km/h (133 m/s, M ≈ 0,4), che è la massima
+      velocità che la maggior parte delle gallerie automotive può raggiungere.</p>
+
+      <h3>Il conflitto Reynolds vs Mach</h3>
+      <p>Aumentare V per conservare Reynolds fa <em>aumentare</em> il numero di Mach. Ma in regime automotive
+      <strong>si vuole rimanere incomprimibili</strong> (M ≲ 0,3, cioè V ≲ 100 m/s a temperatura ambiente).
+      Sopra questa soglia compaiono effetti di comprimibilità (variazioni di densità) che il prototipo
+      reale (a 33 m/s, M ≈ 0,1) non subisce. <strong>Riprodurre Re e M contemporaneamente è impossibile
+      con il solo aumento di velocità</strong>.</p>
+
+      <h3>Strategie reali per la similitudine</h3>
+      <table class="data-table">
+        <tr><th>Strategia</th><th>Effetto</th><th>Costo / limite</th></tr>
+        <tr><td>Modello 1:1</td><td>Re = Re_r automaticamente</td><td>Galleria enorme, potenze MW</td></tr>
+        <tr><td>Galleria pressurizzata</td><td>ρ ↑ ⟹ Re ↑ a parità di V</td><td>Strutture in pressione</td></tr>
+        <tr><td>Galleria criogenica</td><td>μ ↓ ⟹ Re ↑ (ETW: N₂ a 110 K)</td><td>Costi operativi elevati</td></tr>
+        <tr><td>Aumento velocità (M↑)</td><td>Re ↑ ma comprimibilità spuria</td><td>Limite M &lt; 0,3</td></tr>
+        <tr><td>Trip strip artificiale</td><td>Induce transizione anticipata</td><td>Mima il flusso turbolento del vero</td></tr>
+      </table>
+
+      <h3>Schema del confronto Re-V tra modello e prototipo</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Auto reale -->
+          <g transform="translate(40, 80)">
+            <text x="80" y="-10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#ffb74d">PROTOTIPO 1:1</text>
+            <g>
+              <path d="M 0 50 L 18 25 L 60 18 L 130 20 L 165 42 L 170 60 L 5 60 Z" fill="#5c9eff" stroke="#ffb74d" stroke-width="1.5"/>
+              <circle cx="35" cy="60" r="10" fill="#161c26" stroke="#ffb74d" stroke-width="1.5"/>
+              <circle cx="135" cy="60" r="10" fill="#161c26" stroke="#ffb74d" stroke-width="1.5"/>
+            </g>
+            <line x1="0" y1="75" x2="170" y2="75" stroke="#6b7686" stroke-dasharray="3 3"/>
+            <text x="85" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">L_r = 4 m</text>
+            <text x="85" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4dd0e1">V_r = 33 m/s · Re ≈ 9·10⁶</text>
+          </g>
+
+          <!-- Modello in scala -->
+          <g transform="translate(380, 130)">
+            <text x="50" y="-10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#ffb74d">MODELLO 1:4</text>
+            <g transform="scale(0.5)">
+              <path d="M 0 50 L 18 25 L 60 18 L 130 20 L 165 42 L 170 60 L 5 60 Z" fill="#5c9eff" stroke="#ffb74d" stroke-width="2"/>
+              <circle cx="35" cy="60" r="10" fill="#161c26" stroke="#ffb74d" stroke-width="2"/>
+              <circle cx="135" cy="60" r="10" fill="#161c26" stroke="#ffb74d" stroke-width="2"/>
+            </g>
+            <line x1="0" y1="38" x2="85" y2="38" stroke="#6b7686" stroke-dasharray="3 3"/>
+            <text x="42" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">L_m = 1 m</text>
+            <text x="42" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4dd0e1">V_m = ? · Re_m = ?</text>
+          </g>
+
+          <!-- Freccia di scala -->
+          <g stroke="#4dd0e1" stroke-width="1.5" fill="none">
+            <path d="M 240 130 L 360 130" marker-end="url(#arr3)"/>
+          </g>
+          <text x="300" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4dd0e1">scala 1:4</text>
+          <text x="300" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">per Re uguale: V_m = 4·V_r = 132 m/s</text>
+
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4dd0e1"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="example-box">
+        <span class="ex-tag">Applicazione · Aerodinamica aeronautica</span>
+        <div class="ex-title">Galleria criogenica ETW (European Transonic Windtunnel)</div>
+        <p>Per testare modelli di velivolo commerciale ai veri Reynolds di volo (~3·10⁷), l'ETW raffredda l'azoto
+        di prova fino a 110 K e lo pressurizza fino a 4,5 bar. Riducendo <em>μ</em> e aumentando <em>ρ</em>, il
+        Reynolds aumenta di un fattore ~6 a parità di velocità. È uno dei pochi impianti al mondo in grado di
+        garantire la <strong>similitudine completa Re-M</strong> per la fase di crociera di un grande velivolo
+        di linea.</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-cfd': {
+    eyebrow: '— 07 · Approccio ibrido',
+    title: 'CFD & Validazione Sperimentale',
+    body: `
+      <h3>Cosa fa la CFD</h3>
+      <p>La <strong>Computational Fluid Dynamics</strong> risolve numericamente le equazioni di Navier-Stokes
+      su un dominio discretizzato (griglia di calcolo). Le tre principali famiglie di approcci:</p>
+
+      <ul>
+        <li><strong>RANS</strong> (Reynolds-Averaged Navier-Stokes): risolve le grandezze medie e modella la
+        turbolenza con modelli a chiusura (k-ε, k-ω SST, Spalart-Allmaras). Più economico, è lo standard
+        industriale per il design aerodinamico.</li>
+        <li><strong>LES</strong> (Large Eddy Simulation): risolve esplicitamente i grandi vortici, modella i
+        piccoli. Costoso ma molto accurato sui distacchi.</li>
+        <li><strong>DNS</strong> (Direct Numerical Simulation): risolve tutte le scale, senza modelli. Possibile
+        solo a bassi Reynolds e su domini piccoli, per la ricerca pura.</li>
+      </ul>
+
+      <h3>Perché serve ancora la galleria del vento</h3>
+      <p>I modelli di turbolenza RANS contengono costanti empiriche calibrate su flussi canonici (lastra piana,
+      cilindro, jet). Quando applicati a geometrie complesse — passaggi ruota di un'auto, separazioni indotte
+      da retrovisori, scia di un'ala con flap deflessi — possono produrre errori sistematici che <strong>solo
+      la sperimentazione fisica</strong> permette di quantificare.</p>
+
+      <p>Il flusso di lavoro moderno è strettamente ibrido:</p>
+
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Step 1: CAD -->
+          <g transform="translate(30, 80)">
+            <rect x="0" y="0" width="100" height="70" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5" rx="6"/>
+            <text x="50" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4dd0e1">CAD</text>
+            <text x="50" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">Geometria</text>
+            <text x="50" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">parametrica</text>
+          </g>
+
+          <!-- Step 2: CFD -->
+          <g transform="translate(170, 80)">
+            <rect x="0" y="0" width="100" height="70" fill="#1e2632" stroke="#4dd0e1" stroke-width="1.5" rx="6"/>
+            <text x="50" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4dd0e1">CFD</text>
+            <text x="50" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">Screening</text>
+            <text x="50" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">centinaia config.</text>
+          </g>
+
+          <!-- Step 3: Modello scala -->
+          <g transform="translate(310, 80)">
+            <rect x="0" y="0" width="100" height="70" fill="#1e2632" stroke="#ffb74d" stroke-width="1.5" rx="6"/>
+            <text x="50" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb74d">WT scala</text>
+            <text x="50" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">Convalida</text>
+            <text x="50" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">candidati</text>
+          </g>
+
+          <!-- Step 4: Full scale -->
+          <g transform="translate(450, 80)">
+            <rect x="0" y="0" width="120" height="70" fill="#1e2632" stroke="#ffb74d" stroke-width="1.5" rx="6"/>
+            <text x="60" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb74d">WT 1:1</text>
+            <text x="60" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">Vettura/aereo</text>
+            <text x="60" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">finale</text>
+          </g>
+
+          <!-- Frecce -->
+          <g stroke="#6b7686" stroke-width="2" fill="none">
+            <path d="M 135 115 L 165 115" marker-end="url(#arrCFD)"/>
+            <path d="M 275 115 L 305 115" marker-end="url(#arrCFD)"/>
+            <path d="M 415 115 L 445 115" marker-end="url(#arrCFD)"/>
+          </g>
+
+          <!-- Loop di calibrazione -->
+          <path d="M 360 80 Q 360 30, 220 30 Q 80 30, 80 80" fill="none" stroke="#ef5350" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrR)"/>
+          <text x="220" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#ef5350">calibrazione modelli turbolenza ←</text>
+
+          <text x="300" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#a4b0bf">flusso di lavoro ibrido CFD ⇄ sperimentazione</text>
+
+          <defs>
+            <marker id="arrCFD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7686"/>
+            </marker>
+            <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef5350"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <h3>Punti di forza relativi</h3>
+      <table class="data-table">
+        <tr><th></th><th>CFD</th><th>Galleria del vento</th></tr>
+        <tr><td>Costo per variante</td><td>basso</td><td>alto</td></tr>
+        <tr><td>Tempo di iterazione</td><td>ore / giorni</td><td>giorni / settimane</td></tr>
+        <tr><td>Visualizzazione 3D del campo</td><td>completa</td><td>limitata (sezioni con laser)</td></tr>
+        <tr><td>Accuratezza assoluta su C_D</td><td>5–10% (RANS)</td><td>1–2%</td></tr>
+        <tr><td>Effetti acustici / vibrazioni</td><td>difficile</td><td>diretto</td></tr>
+        <tr><td>Reynolds reali</td><td>nessun limite teorico</td><td>limite di scala</td></tr>
+      </table>
+
+      <div class="example-box">
+        <span class="ex-tag">Applicazione · Costruzioni aeronautiche</span>
+        <div class="ex-title">Validazione del C_L_max in alta portanza</div>
+        <p>Nel progetto di un'ala con flap multi-elemento, la CFD RANS tende a sovrastimare il
+        <em>C<sub>L,max</sub></em> di circa il 5-10% perché i modelli di turbolenza non catturano bene la
+        separazione del flusso sull'estradosso del flap principale ad alti angoli di attacco. Il valore
+        finale viene <strong>sempre</strong> validato in galleria del vento, in genere su modello in scala
+        ~1:8 con <em>trip strip</em> per anticipare la transizione e simulare i Reynolds di volo.</p>
+      </div>
+    `
+  },
+
+  /* ---------------------------------------------------------------- */
+  'modal-history': {
+    eyebrow: '— 08 · Memoria storica',
+    title: 'Pininfarina: la Storia',
+    body: `
+      <h3>Le origini (1930)</h3>
+      <p>La <strong>Carrozzeria Pinin Farina</strong> nasce a Torino il 22 maggio 1930, fondata da
+      <em>Battista Farina</em>, soprannominato "Pinin" (Giuseppino in piemontese, in riferimento alla
+      somiglianza con il padre Giuseppe). Battista, dopo l'esperienza nella ditta familiare gestita con il
+      fratello Giovanni, si mette in proprio con il sostegno finanziario di una zia della moglie e
+      l'appoggio di <em>Vincenzo Lancia</em>, che intuisce immediatamente il talento dell'amico.</p>
+
+      <p>Battista fu uno dei primi industriali italiani a interessarsi concretamente di
+      <strong>aerodinamica</strong>: «Andando in montagna in inverno ho visto l'azione del vento che aveva
+      scavato forme curve o nitide nella neve sul ciglio della strada. Volevo semplicemente copiare quelle
+      linee...» Una visione che attraversa quattro generazioni.</p>
+
+      <h3>La svolta postbellica</h3>
+      <p>Nel <strong>1947</strong> Pininfarina presenta la <em>Cisitalia 202</em>, prima autovettura
+      esposta al MOMA di New York. È l'inizio del riconoscimento mondiale del design italiano come forma
+      d'arte industriale.</p>
+
+      <h3>L'approccio ingegneristico (anni '60-'70)</h3>
+      <p>Il figlio <em>Sergio Pininfarina</em> trasforma l'azienda da carrozzeria empirica a centro di
+      sviluppo ingegneristico. Nel nuovo stabilimento di Grugliasco vengono costituiti:</p>
+      <ul>
+        <li>il <strong>Centro di Calcolo e Disegno (CCD)</strong>, primo passo verso una progettazione
+        sistematica;</li>
+        <li>la <strong>Galleria del Vento Pininfarina</strong>, inaugurata nel 1972, la prima galleria
+        italiana per test in scala 1:1 di autovetture, e una delle sole sette al mondo all'epoca.</li>
+      </ul>
+
+      <p>Nella galleria nascono icone come la <em>Ferrari 365 Daytona</em>, la <em>308 GTB</em>, la
+      <em>Fiat 130 Coupé</em>, la <em>Lancia Montecarlo</em> (prima vettura sviluppata con questi mezzi) e
+      la <em>Lancia Gamma</em>. Anche caravan e oggetti non automobilistici beneficiano dello strumento.</p>
+
+      <h3>La timeline</h3>
+      <div class="modal-svg-wrap">
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Asse temporale -->
+          <line x1="40" y1="120" x2="560" y2="120" stroke="#4dd0e1" stroke-width="2"/>
+
+          <!-- Tacche -->
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#a4b0bf">
+            <circle cx="60" cy="120" r="6" fill="#ffb74d"/>
+            <text x="60" y="145" text-anchor="middle" fill="#ffb74d" font-weight="600">1930</text>
+            <text x="60" y="100" text-anchor="middle">Fondazione</text>
+            <text x="60" y="86" text-anchor="middle">Battista</text>
+
+            <circle cx="190" cy="120" r="6" fill="#4dd0e1"/>
+            <text x="190" y="145" text-anchor="middle" fill="#4dd0e1" font-weight="600">1947</text>
+            <text x="190" y="100" text-anchor="middle">Cisitalia 202</text>
+            <text x="190" y="86" text-anchor="middle">MoMA NY</text>
+
+            <circle cx="320" cy="120" r="8" fill="#ef5350"/>
+            <text x="320" y="148" text-anchor="middle" fill="#ef5350" font-weight="600">1972</text>
+            <text x="320" y="100" text-anchor="middle" fill="#ef5350">Galleria del Vento</text>
+            <text x="320" y="86" text-anchor="middle">Grugliasco</text>
+
+            <circle cx="450" cy="120" r="6" fill="#4dd0e1"/>
+            <text x="450" y="145" text-anchor="middle" fill="#4dd0e1" font-weight="600">2022</text>
+            <text x="450" y="100" text-anchor="middle">50° anniversario</text>
+            <text x="450" y="86" text-anchor="middle">Galleria</text>
+
+            <circle cx="550" cy="120" r="6" fill="#ffb74d"/>
+            <text x="550" y="145" text-anchor="middle" fill="#ffb74d" font-weight="600">oggi</text>
+            <text x="550" y="100" text-anchor="middle">CFD + IA</text>
+            <text x="550" y="86" text-anchor="middle">Paolo P.</text>
+          </g>
+
+          <!-- Generazioni -->
+          <g font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7686">
+            <text x="120" y="195" text-anchor="middle">1ª GEN.</text>
+            <text x="120" y="207" text-anchor="middle">Battista</text>
+            <line x1="55" y1="180" x2="190" y2="180" stroke="#6b7686"/>
+
+            <text x="255" y="195" text-anchor="middle">2ª GEN.</text>
+            <text x="255" y="207" text-anchor="middle">Sergio</text>
+            <line x1="190" y1="180" x2="320" y2="180" stroke="#6b7686"/>
+
+            <text x="400" y="195" text-anchor="middle">3ª GEN.</text>
+            <text x="400" y="207" text-anchor="middle">Andrea / Paolo</text>
+            <line x1="320" y1="180" x2="480" y2="180" stroke="#6b7686"/>
+
+            <text x="520" y="195" text-anchor="middle">OGGI</text>
+            <line x1="480" y1="180" x2="555" y2="180" stroke="#6b7686"/>
+          </g>
+        </svg>
+      </div>
+
+      <h3>L'oggi e la sostenibilità</h3>
+      <p>Nel 2022, in occasione del cinquantenario, la Galleria ha ospitato la tavola rotonda
+      <em>"Aerodinamica e sostenibilità, dalle auto elettriche agli edifici"</em>. Nell'era della mobilità
+      elettrica, dove l'<strong>autonomia dipende criticamente dal C_D</strong>, la galleria Pininfarina è
+      tornata centrale: ogni 0,01 di C_D guadagnato si traduce in circa 5-10 km di autonomia in più per
+      una berlina elettrica di taglia media.</p>
+
+      <p>Lo studio non si limita più alle automobili: nella galleria vengono testati anche
+      <strong>edifici, ponti, padelle solari, casual atleti, palloni da gioco</strong>. L'aerodinamica
+      come scienza trasversale.</p>
+
+      <div class="example-box">
+        <span class="ex-tag">Curiosità · Aeronautica</span>
+        <div class="ex-title">Il filo aereo-auto</div>
+        <p>Le gallerie del vento nacquero nel XIX secolo per l'aeronautica (Whitehead, Wright, Eiffel) e solo
+        a metà del Novecento vennero adottate dall'automotive. Pininfarina è stata uno dei primi player
+        industriali a effettuare questo travaso di know-how: la cultura del flusso comprimibile e dello
+        strato limite, sviluppata sulle ali, è stata applicata alle scocche, ai padiglioni, ai retrovisori.
+        È in questa sintesi che si è formato il <em>linguaggio</em> aerodinamico delle automobili moderne.</p>
+      </div>
+    `
+  }
+};
+
+/* ================================================================
+   GESTIONE MODALE
+   ================================================================ */
+const backdrop = document.getElementById('backdrop');
+const modal = document.getElementById('modal');
+const modalEyebrow = document.getElementById('modal-eyebrow');
+const modalTitle = document.getElementById('modal-title');
+const modalBody = document.getElementById('modal-body');
+const modalClose = document.getElementById('modal-close');
+
+function openModal(key) {
+  const data = CONTENT[key];
+  if (!data) return;
+  modalEyebrow.textContent = data.eyebrow;
+  modalTitle.textContent = data.title;
+  modalBody.innerHTML = data.body;
+  modal.scrollTop = 0;
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const key = card.getAttribute('data-modal');
+    openModal(key);
+  });
+});
+
+modalClose.addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => {
+  if (e.target === backdrop) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ================================================================
+   SCROLL REVEAL DELLE CARD
+   ================================================================ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('revealed'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
